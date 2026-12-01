@@ -7,7 +7,7 @@ from compcats.utils import responsecomparison_utils as rcutils
 def fix_type(data):
     # Convert to appropriate type
     if isinstance(data, np.ndarray):
-        data = torch.from_numpy(data, dtype=torch.float32)
+        data = torch.from_numpy(data).to(torch.float32)
     elif isinstance(data, torch.Tensor):
         if data.dtype != torch.float32:
             data = data.to(torch.float32)
@@ -81,7 +81,7 @@ def _get_pearsonr_splithalf_correlarion_method2(voxel_data):
     idx_combinations = [
         (0, (1, 2)),
         (1, (0, 2)),
-        (0, (1, 2))
+        (2, (0, 1))
     ]
     for (i, (j, k)) in idx_combinations:
         di = voxel_data[:, i]
@@ -104,7 +104,7 @@ def _get_pearsonr_splithalf_correlarion_method3(voxel_data):
     idx_combinations = [
         (0, (1, 2)),
         (1, (0, 2)),
-        (0, (1, 2))
+        (2, (0, 1))
     ]
     for (i, (j, k)) in idx_combinations:
         di = voxel_data[:, i]
@@ -129,7 +129,7 @@ def _get_pearsonr_splithalf_correlarion_method4(voxel_data):
     idx_combinations = [
         (0, (1, 2)),
         (1, (0, 2)),
-        (0, (1, 2))
+        (2, (0, 1))
     ]
     for (i, (j, k)) in idx_combinations:
         di = voxel_data[:, i]
@@ -153,7 +153,7 @@ def _get_pearsonr_splithalf_correlarion_method5(voxel_data):
     idx_combinations = [
         (0, (1, 2)),
         (1, (0, 2)),
-        (0, (1, 2))
+        (2, (0, 1))
     ]
     for (i, (j, k)) in idx_combinations:
         di = voxel_data[:, i]
@@ -219,7 +219,7 @@ def _get_rdm_splithalf_correlation_method2(subset_data, rdm_func):
     idx_combinations = [
         (0, (1, 2)),
         (1, (0, 2)),
-        (0, (1, 2))
+        (2, (0, 1))
     ]
     for (i, (j, k)) in idx_combinations:
         di = subset_data[:, i, :]
@@ -245,7 +245,7 @@ def _get_rdm_splithalf_correlation_method3(subset_data, rdm_func):
     idx_combinations = [
         (0, (1, 2)),
         (1, (0, 2)),
-        (0, (1, 2))
+        (2, (0, 1))
     ]
     for (i, (j, k)) in idx_combinations:
         di = subset_data[:, i, :]
